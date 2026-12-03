@@ -78,6 +78,7 @@ class Apple(GameObject):
                 break
 
     def draw(self):
+        """Отрисовывает яблоко на игровом поле."""
         self.draw_cell(self.position)
 
 
@@ -116,7 +117,10 @@ class Snake(GameObject):
             self.reset()
             return
 
-        self.last = self.positions[-1] if len(self.positions) >= self.length else None
+        if len(self.positions) >= self.length:
+            self.last = self.positions[-1]
+        else:
+            self.last = None
         self.positions.insert(0, new_head)
 
         if len(self.positions) > self.length:
@@ -127,6 +131,7 @@ class Snake(GameObject):
         return self.positions[0]
 
     def draw(self):
+        """Отрисовывает змейку, её голову и затирает хвост."""
         for position in self.positions[:-1]:
             self.draw_cell(position)
 
@@ -159,6 +164,7 @@ def handle_keys(game_object):
 
 
 def main():
+    """Запускает основной цикл игры."""
     pygame.init()
 
     snake = Snake()
